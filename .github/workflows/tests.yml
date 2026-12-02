@@ -7,15 +7,30 @@ permissions:
   contents: read
 jobs:
   pytest:
+    name: pytest (Python ${{ matrix.python }}, Django ${{ matrix.django }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - python: "3.10"
+            django: "4.2"
+          - python: "3.12"
+            django: "5.2"
+          - python: "3.12"
+            django: "6.0"
+          - python: "3.13"
+            django: "6.1"
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - uses: astral-sh/setup-uv@v5
         with:
-          python-version: "3.10"
+          python-version: ${{ matrix.python }}
+      # setup-uv creates and activates .venv for the matrix Python.
+      # --no-config skips the Django 4.2 constraint in [tool.uv] that pins the local dev environment.
       - name: Install dependencies
-        run: uv sync
+        run: uv pip install --no-config -e . --group dev "django==${{ matrix.django }}.*"
       - name: Run tests
-        run: uv run pytest --cov
+        run: .venv/bin/pytest --cov

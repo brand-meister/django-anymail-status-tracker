@@ -9,8 +9,8 @@ keep in sync and nothing that can be lost when webhooks arrive early, twice or o
 
 ## Requirements
 
-- [Django](https://www.djangoproject.com) version 4.2+
-- [django-anymail](https://anymail.dev) 13.1+
+- [Django](https://www.djangoproject.com) 4.2, 5.x or 6.x (Django 6 requires Python 3.12+)
+- [django-anymail](https://anymail.dev) 13.1+ (14.0+ for official Django 6 support, 15.1+ when using Django 6.1's `MAILERS` setting)
 
 
 ## Quick start

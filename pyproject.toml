@@ -5,7 +5,7 @@ description = "Simple wrapper around django-anymail to receive and persist e-mai
 authors = [{ name = "Sebastian Braß", email = "brass@brandpunktmeister.de" }, { name = "Fabio Reinsch", email = "fabio.reinsch@brandmeister.de" }]
 requires-python = ">=3.10"
 readme = "README.md"
-dependencies = ["django-anymail[amazon-ses]>=13.1,<14", "django>=4.2,<6"]
+dependencies = ["django-anymail[amazon-ses]>=13.1,<16", "django>=4.2,<7"]
 
 [dependency-groups]
 dev = [
