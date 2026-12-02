@@ -28,10 +28,9 @@ jobs:
       - uses: astral-sh/setup-uv@v5
         with:
           python-version: ${{ matrix.python }}
-      # --no-config skips the Django 4.2 constraint in [tool.uv] that pins the local dev environment
+      # setup-uv creates and activates .venv for the matrix Python.
+      # --no-config skips the Django 4.2 constraint in [tool.uv] that pins the local dev environment.
       - name: Install dependencies
-        run: |
-          uv venv
-          uv pip install --no-config -e . --group dev "django==${{ matrix.django }}.*"
+        run: uv pip install --no-config -e . --group dev "django==${{ matrix.django }}.*"
       - name: Run tests
         run: .venv/bin/pytest --cov
